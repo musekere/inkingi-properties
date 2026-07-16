@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { ShieldCheck, Handshake, Compass } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Inkingi Properties connects buyers, tenants, and sellers across Rwanda with verified listings and local expertise.",
+};
+
+export default function AboutPage() {
+  return (
+    <div>
+      <section className="relative overflow-hidden bg-forest-dark py-20">
+        <div className="contour-bg absolute inset-0 opacity-40" />
+        <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-light">
+            Our Story
+          </p>
+          <h1 className="mt-3 font-display text-4xl text-ivory">
+            Built for Rwanda&apos;s land and its people
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-ivory/70">
+            &ldquo;Inkingi&rdquo; means pillar — the name reflects what we aim to be for
+            every client: a stable, trustworthy foundation for one of the
+            biggest decisions they&apos;ll make.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-5 py-16 lg:px-8">
+        <p className="text-sm leading-relaxed text-charcoal/70">
+          Inkingi Properties started in Kigali with a simple observation: it
+          was too easy to lose money on Rwandan real estate to unclear titles,
+          inflated agent fees, and listings that had already been sold. We
+          built a platform where every property is verified before it&apos;s
+          published, every agent is licensed, and every price is shown
+          upfront.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-charcoal/70">
+          Today we work across all 30 districts, from apartments in Kimironko
+          to lakeside villas in Rubavu and commercial plots in Huye, helping
+          buyers, tenants, sellers, and landlords transact with confidence.
+        </p>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
+          {[
+            { icon: ShieldCheck, title: "Verified", body: "Every listing checked against land records." },
+            { icon: Handshake, title: "Transparent", body: "No hidden fees, no last-minute markups." },
+            { icon: Compass, title: "Local", body: "Agents who know their district street by street." },
+          ].map(({ icon: Icon, title, body }) => (
+            <div key={title} className="rounded-lg border border-line p-6 text-center">
+              <Icon className="mx-auto text-gold" size={26} />
+              <h3 className="mt-3 font-display text-lg text-forest-dark">{title}</h3>
+              <p className="mt-1 text-sm text-charcoal/60">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

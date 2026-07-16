@@ -1,0 +1,49 @@
+import Image from "next/image";
+import Link from "next/link";
+import { blogPosts } from "@/lib/mock-data";
+
+export default function BlogPreview() {
+  return (
+    <section className="bg-ivory-dim py-20">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          From the Blog
+        </p>
+        <h2 className="mt-2 font-display text-3xl text-forest-dark sm:text-4xl">
+          Recent Articles
+        </h2>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {blogPosts.map((post) => (
+            <Link
+              key={post.id}
+              href={`/blog/${post.slug}`}
+              className="group overflow-hidden rounded-lg border border-line bg-white"
+            >
+              <div className="relative h-48 w-full">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-5">
+                <p className="font-mono text-xs uppercase tracking-wide text-gold">
+                  {post.category}
+                </p>
+                <h3 className="mt-2 font-display text-lg text-forest-dark group-hover:text-forest">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/60">
+                  {post.excerpt}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
